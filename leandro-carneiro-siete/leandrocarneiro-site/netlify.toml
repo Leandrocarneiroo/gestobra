@@ -1,0 +1,7 @@
+[build]
+  command = "npm run build && node scripts/prerender.cjs && cp _headers dist/_headers && cp _redirects dist/_redirects"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  CHROME_PATH = "/usr/bin/google-chrome-stable"

@@ -1,0 +1,23 @@
+# Cache longo para assets estáticos (JS, CSS, fontes, imagens)
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# Cache curto para o HTML (sempre buscar versão nova)
+/
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: index, follow
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Headers de segurança
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
