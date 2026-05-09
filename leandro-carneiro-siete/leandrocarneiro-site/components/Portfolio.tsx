@@ -1,115 +1,110 @@
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 
-const projects = [
-  { 
-    title: 'Plataforma E-learning', 
-    category: 'Dev Web', 
-    id: '1501504905252-473c47e087f8'
+const WHATSAPP = 'https://wa.me/5534991461770';
+
+const projetos = [
+  {
+    id: 'lumencontrol',
+    emoji: '💡',
+    categoria: 'SaaS · Gestão Pública',
+    titulo: 'LumenControl',
+    descricao: 'Plataforma para gestão inteligente de iluminação pública. Reduz custos operacionais e centraliza o controle de chamados para municípios.',
+    badge: 'Em produção',
+    badgeClass: 'bg-emerald-900/40 text-emerald-300',
+    ctaMsg: 'Olá, Leandro! Vi o LumenControl no seu portfólio e tenho interesse em saber mais.',
   },
-  { 
-    title: 'App Financeiro Mobile', 
-    category: 'Dev Mobile', 
-    id: '1512941937669-90a1b58e7e9c'
+  {
+    id: 'kit-automacao',
+    emoji: '⚡',
+    categoria: 'SaaS · Varejo & Distribuição',
+    titulo: 'Kit de Automação Operacional',
+    descricao: 'Suite de módulos com IA para identificação de produtos, orçamento rápido, alerta de ruptura de estoque e transferência entre filiais.',
+    badge: 'Disponível agora',
+    badgeClass: 'bg-emerald-900/40 text-emerald-300',
+    ctaMsg: 'Olá, Leandro! Vi o Kit de Automação no seu portfólio e gostaria de testar para minha empresa.',
   },
-  { 
-    title: 'Migração Cloud ERP', 
-    category: 'Cloud', 
-    id: '1451187580459-43490279c0fa'
-  },
-  { 
-    title: 'Auditoria Cibersegurança', 
-    category: 'Segurança', 
-    id: '1563986768609-322da13575f3'
-  },
-  { 
-    title: 'Sistema Gestão Clínica', 
-    category: 'Dev Web', 
-    id: '1576091160550-2173dba999ef'
+  {
+    id: 'gestor-obra',
+    emoji: '🏗️',
+    categoria: 'SaaS · Construção Civil',
+    titulo: 'Gestor de Obra',
+    descricao: 'Controle materiais, cronograma e orçamento de obras em um só lugar. Para construtores autônomos e pequenas construtoras.',
+    badge: 'Em breve',
+    badgeClass: 'bg-amber-900/40 text-amber-300',
+    ctaMsg: '',
   },
 ];
 
-// Helper para gerar URLs otimizadas do Unsplash
-const getUnsplashUrl = (id: string, width: number) => 
-  `https://images.unsplash.com/photo-${id}?auto=format,compress&q=75&w=${width}&fm=webp&fit=crop`;
-
-const PortfolioSkeleton = () => (
-  <div className="relative overflow-hidden rounded-[2.5rem] aspect-[4/3] bg-gray-200 dark:bg-gray-800 animate-pulse">
-    <div className="absolute bottom-10 left-10 space-y-3 w-2/3">
-      <div className="h-3 bg-gray-300 dark:bg-gray-700 rounded w-1/4"></div>
-      <div className="h-6 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
-    </div>
-  </div>
-);
-
 export const Portfolio: React.FC = () => {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    // Simula o tempo de carregamento dos recursos para exibir o skeleton
-    const timer = setTimeout(() => setIsLoading(false), 1200);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <section id="portfolio" className="py-12 bg-white dark:bg-[#0a1e30] transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-8">
-          <div>
-            <h4 className="text-[#39b54a] font-black tracking-widest uppercase mb-4 text-sm">Sucesso Garantido</h4>
-            <h2 className="text-4xl lg:text-5xl font-extrabold text-[#243746] dark:text-white">Nossos Projetos</h2>
-          </div>
-          <p className="text-gray-500 dark:text-gray-400 max-w-sm mt-6 md:mt-0 text-lg">
-            Soluções reais que transformaram o dia a dia de nossos parceiros tecnológicos.
+    <section id="portfolio" className="py-20 bg-[#060e1c] relative overflow-hidden transition-colors duration-300">
+      <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none"></div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        {/* Título */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-14"
+        >
+          <span className="font-mono text-[#00c8ff] text-sm uppercase tracking-widest">Sucesso Garantido</span>
+          <h2 className="text-4xl font-extrabold text-white mt-2">
+            Nossos <span className="text-[#00c8ff]">Projetos</span>
+          </h2>
+          <p className="text-gray-400 mt-4 max-w-xl mx-auto">
+            Soluções reais desenvolvidas para resolver problemas de empresas e municípios brasileiros.
           </p>
+        </motion.div>
+
+        {/* Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {projetos.map((p, i) => (
+            <motion.div
+              key={p.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.15 }}
+              className="card-hover border border-white/10 rounded-3xl p-8 bg-white/5 flex flex-col gap-5 transition-all duration-300"
+            >
+              {/* Topo */}
+              <div className="flex items-start justify-between gap-4">
+                <span className="text-4xl">{p.emoji}</span>
+                <span className={`text-xs font-mono font-semibold px-3 py-1 rounded-full ${p.badgeClass}`}>
+                  {p.badge}
+                </span>
+              </div>
+
+              {/* Textos */}
+              <div>
+                <p className="font-mono text-xs text-[#00c8ff] uppercase tracking-widest mb-1">{p.categoria}</p>
+                <h3 className="text-2xl font-extrabold text-white">{p.titulo}</h3>
+              </div>
+              <p className="text-gray-400 text-sm leading-relaxed flex-grow">{p.descricao}</p>
+
+              {/* CTA */}
+              {p.id === 'gestor-obra' ? (
+                <div className="text-center py-3 px-8 rounded-2xl text-sm font-semibold text-gray-500 border border-white/10 border-dashed">
+                  Disponível em breve
+                </div>
+              ) : (
+                <a
+                  href={`${WHATSAPP}?text=${encodeURIComponent(p.ctaMsg)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gradient text-white font-bold py-3 px-8 rounded-2xl text-center shadow-md hover:shadow-xl transition-all text-sm"
+                >
+                  Quero saber mais
+                </a>
+              )}
+            </motion.div>
+          ))}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[600px]">
-          <AnimatePresence mode="wait">
-            {isLoading ? (
-              <React.Fragment key="skeleton-portfolio">
-                {[...Array(6)].map((_, i) => (
-                  <motion.div
-                    key={`p-skeleton-${i}`}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                  >
-                    <PortfolioSkeleton />
-                  </motion.div>
-                ))}
-              </React.Fragment>
-            ) : (
-              <React.Fragment key="actual-portfolio">
-                {projects.map((project, index) => (
-                  <motion.div
-                    key={project.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    viewport={{ once: true }}
-                    className="relative group overflow-hidden rounded-[2.5rem] aspect-[4/3] cursor-pointer shadow-sm hover:shadow-2xl transition-all duration-500 border border-transparent dark:border-white/5 bg-gray-100 dark:bg-gray-900"
-                  >
-                    <img 
-                      src={getUnsplashUrl(project.id, 800)} 
-                      srcSet={`${getUnsplashUrl(project.id, 400)} 400w, ${getUnsplashUrl(project.id, 800)} 800w, ${getUnsplashUrl(project.id, 1200)} 1200w`}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      alt={`Case de sucesso em ${project.category}: ${project.title}. Solução tecnológica de alta performance desenvolvida pela Inova Soluções em TI em Uberlândia, Minas Gerais.`} 
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 dark:brightness-90"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#243746] via-[#243746]/40 to-transparent opacity-0 group-hover:opacity-95 transition-opacity duration-300 flex flex-col justify-end p-10">
-                      <span className="text-[#39b54a] font-black text-xs uppercase tracking-widest mb-2">{project.category}</span>
-                      <h3 className="text-white text-2xl font-extrabold">{project.title}</h3>
-                    </div>
-                  </motion.div>
-                ))}
-              </React.Fragment>
-            )}
-          </AnimatePresence>
-        </div>
       </div>
     </section>
   );

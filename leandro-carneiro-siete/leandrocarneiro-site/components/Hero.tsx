@@ -9,7 +9,7 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenLeadModal }) => {
   return (
-    <section id="inicio" className="relative pt-32 pb-12 lg:pt-52 lg:pb-20 overflow-hidden gradient-bg text-white">
+    <section id="inicio" className="relative pt-24 pb-12 lg:pt-32 lg:pb-20 overflow-hidden gradient-bg text-white">
       {/* Grid Background Overlay */}
       <div className="absolute inset-0 grid-bg opacity-30"></div>
       
@@ -23,7 +23,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenLeadModal }) => {
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
             >
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#00c8ff] font-bold text-xs tracking-widest uppercase mb-8 font-mono">
                 <span className="relative flex h-2 w-2">
@@ -49,7 +49,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenLeadModal }) => {
                   rel="noopener noreferrer"
                   className="btn-gradient text-white font-extrabold py-5 px-12 rounded-2xl shadow-2xl hover:translate-y-[-4px] transition-all flex items-center justify-center gap-3"
                 >
-                  Consultoria Grátis <ArrowRight size={20} />
+                  Diagnóstico Gratuito <ArrowRight size={20} />
                 </a>
                 <a 
                   href="#servicos" 

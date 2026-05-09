@@ -7,38 +7,38 @@ const services = [
   {
     icon: <BrainCircuit size={36} />,
     title: 'Inteligência Artificial',
-    desc: 'Implementação de soluções baseadas em IA, chatbots inteligentes e automação de processos para sua empresa.',
-    category: 'Inovação'
+    desc: 'Desenvolvimento de Agentes de IA, automação inteligente de processos e integração de IA generativa na operação da sua empresa.',
+    category: 'INOVAÇÃO'
   },
   {
     icon: <Briefcase size={36} />,
     title: 'TI Corporativa',
-    desc: 'Suporte técnico especializado para empresas, gestão de servidores e manutenção preventiva de infraestrutura.',
-    category: 'Empresarial'
+    desc: 'Suporte técnico dedicado para empresas — gestão de servidores, manutenção preventiva e atendimento ágil para sua equipe não parar.',
+    category: 'EMPRESARIAL'
   },
   {
     icon: <ShieldCheck size={36} />,
     title: 'Cibersegurança',
-    desc: 'Proteção avançada contra invasões, antivírus corporativo e configuração de backups seguros em nuvem.',
-    category: 'Segurança'
+    desc: 'Proteção contra invasões, antivírus corporativo, backup em nuvem e conformidade com LGPD para sua empresa operar com segurança.',
+    category: 'SEGURANÇA'
   },
   {
     icon: <Wifi size={36} />,
     title: 'Redes & Conectividade',
-    desc: 'Configuração de redes Wi-Fi de alta performance, sistemas Mesh e cabeamento estruturado.',
-    category: 'Infraestrutura'
+    desc: 'Redes Wi-Fi corporativas de alta performance, sistemas Mesh, cabeamento estruturado e VPN para home office.',
+    category: 'INFRAESTRUTURA'
   },
   {
     icon: <HardDrive size={36} />,
     title: 'Hardware & Upgrades',
-    desc: 'Manutenção física, instalação de SSD, memória RAM e recuperação de computadores e notebooks.',
-    category: 'Manutenção'
+    desc: 'Manutenção física, upgrades de SSD e memória RAM, recuperação de dados e diagnóstico de equipamentos.',
+    category: 'MANUTENÇÃO'
   },
   {
     icon: <Settings size={36} />,
     title: 'Software & Sistemas',
-    desc: 'Instalação de sistemas operacionais, softwares de produtividade e recuperação de dados críticos.',
-    category: 'Sistemas'
+    desc: 'Instalação e configuração de sistemas operacionais, licenciamento Microsoft, softwares de produtividade e recuperação de dados críticos.',
+    category: 'SISTEMAS'
   },
 ];
 
